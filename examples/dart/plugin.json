@@ -1,0 +1,57 @@
+{
+  "id": "example-hash",
+  "name": "Hash Generator",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "kind": "tool",
+  "description": "Generate cryptographic hashes (SHA-256, MD5, SHA-1) from text input",
+  "runtime": {
+    "type": "dart"
+  },
+  "dictionary": {
+    "config": [],
+    "input": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true,
+        "label": "Input Text",
+        "hint": "Hello, world!",
+        "description": "The text to hash"
+      },
+      {
+        "name": "algorithm",
+        "type": "enum",
+        "required": false,
+        "label": "Algorithm",
+        "default": "sha256",
+        "enum_values": ["sha256", "sha1", "md5"],
+        "description": "Hash algorithm to use"
+      }
+    ],
+    "output": [
+      {
+        "name": "hash",
+        "type": "string",
+        "label": "Hash",
+        "description": "Hex-encoded hash of the input text"
+      },
+      {
+        "name": "algorithm",
+        "type": "string",
+        "label": "Algorithm Used",
+        "description": "The hash algorithm that was applied"
+      },
+      {
+        "name": "input_length",
+        "type": "integer",
+        "label": "Input Length",
+        "description": "Length of the input text in characters"
+      }
+    ]
+  },
+  "test": {
+    "input": { "text": "hello", "algorithm": "sha256" },
+    "expect": { "ok": true }
+  }
+}

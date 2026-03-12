@@ -1,0 +1,19 @@
+{
+  "id": "social-media",
+  "name": "Social Media Management",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "description": "Draft, schedule, and analyze social media posts across platforms",
+  "category": "marketing",
+  "tags": ["social", "marketing", "content", "scheduling", "analytics"],
+  "plugins": {
+    "required": ["web-fetch"],
+    "suggested": ["brave-search", "file-system"]
+  },
+  "compatibility": {
+    "mio": ">=2.0.0"
+  },
+  "icon": "share.svg",
+  "homepage": "https://github.com/octal-networks/mio-skills",
+  "license": "MIT"
+}

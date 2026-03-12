@@ -1,0 +1,15 @@
+name: mio_plugin_sdk
+description: >
+  SDK for building MIO Orchestrator plugins, skills, and agent templates using
+  the AVP (Attribute-Value Pair) dictionary system. Includes manifest schemas,
+  platform compatibility, dependency resolution, and a test harness.
+version: 2.0.0
+homepage: https://github.com/octal-networks/mio-plugin-sdk
+
+environment:
+  sdk: ^3.0.0
+
+executables:
+  mio_test: mio_test
+dependencies:
+  crypto: ^3.0.7

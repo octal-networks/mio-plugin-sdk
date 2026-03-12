@@ -1,0 +1,28 @@
+{
+  "id": "devops-bot",
+  "name": "DevOps Bot",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "description": "A systems-savvy agent that monitors infrastructure, diagnoses issues, and automates operations",
+  "platforms": ["desktop"],
+  "category": "devops",
+  "tags": ["devops", "sysadmin", "infrastructure", "monitoring", "automation"],
+  "skills": {
+    "required": ["system-admin"],
+    "suggested": ["web-research", "communication"]
+  },
+  "personality": {
+    "soul_md": "SOUL.md",
+    "boot_md": "BOOT.md",
+    "style": "concise",
+    "tone": "technical"
+  },
+  "defaults": {
+    "model": "auto",
+    "temperature": 0.2,
+    "max_tokens": 4096
+  },
+  "icon": "server.svg",
+  "homepage": "https://github.com/octal-networks/agent-templates",
+  "license": "MIT"
+}

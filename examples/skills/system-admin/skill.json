@@ -1,0 +1,20 @@
+{
+  "id": "system-admin",
+  "name": "System Administration",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "description": "Monitor, diagnose, and manage Linux/macOS/Windows systems via shell commands",
+  "platforms": ["desktop"],
+  "category": "devops",
+  "tags": ["sysadmin", "linux", "shell", "monitoring", "devops", "infrastructure"],
+  "plugins": {
+    "required": ["shell-exec"],
+    "suggested": ["file-system"]
+  },
+  "compatibility": {
+    "mio": ">=2.0.0"
+  },
+  "icon": "terminal.svg",
+  "homepage": "https://github.com/octal-networks/mio-skills",
+  "license": "MIT"
+}

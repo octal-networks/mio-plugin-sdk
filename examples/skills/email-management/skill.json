@@ -1,0 +1,19 @@
+{
+  "id": "email-management",
+  "name": "Email Management",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "description": "Triage, categorize, summarize, and draft replies for email inboxes",
+  "category": "productivity",
+  "tags": ["email", "inbox", "triage", "productivity", "automation"],
+  "plugins": {
+    "required": ["imap-client"],
+    "suggested": ["file-system", "brave-search"]
+  },
+  "compatibility": {
+    "mio": ">=2.0.0"
+  },
+  "icon": "inbox.svg",
+  "homepage": "https://github.com/octal-networks/mio-skills",
+  "license": "MIT"
+}

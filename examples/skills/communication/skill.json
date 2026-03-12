@@ -1,0 +1,19 @@
+{
+  "id": "communication",
+  "name": "Professional Communication",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "description": "Draft emails, messages, reports, and professional documents with appropriate tone and structure",
+  "category": "productivity",
+  "tags": ["email", "writing", "communication", "reports", "documents"],
+  "plugins": {
+    "required": [],
+    "suggested": ["file-system"]
+  },
+  "compatibility": {
+    "mio": ">=2.0.0"
+  },
+  "icon": "mail.svg",
+  "homepage": "https://github.com/octal-networks/mio-skills",
+  "license": "MIT"
+}

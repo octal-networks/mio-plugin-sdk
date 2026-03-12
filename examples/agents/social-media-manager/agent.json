@@ -1,0 +1,27 @@
+{
+  "id": "social-media-manager",
+  "name": "Social Media Manager",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "description": "A creative content strategist that drafts, schedules, and optimizes social media presence",
+  "category": "marketing",
+  "tags": ["social-media", "marketing", "content", "strategy", "engagement"],
+  "skills": {
+    "required": ["social-media", "communication"],
+    "suggested": ["web-research"]
+  },
+  "personality": {
+    "soul_md": "SOUL.md",
+    "boot_md": "BOOT.md",
+    "style": "creative",
+    "tone": "enthusiastic"
+  },
+  "defaults": {
+    "model": "auto",
+    "temperature": 0.7,
+    "max_tokens": 4096
+  },
+  "icon": "megaphone.svg",
+  "homepage": "https://github.com/octal-networks/agent-templates",
+  "license": "MIT"
+}

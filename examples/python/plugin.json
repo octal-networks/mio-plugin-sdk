@@ -1,0 +1,69 @@
+{
+  "id": "example-weather",
+  "name": "Weather Lookup",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "kind": "service",
+  "description": "Look up current weather conditions by city name using OpenWeatherMap",
+  "runtime": {
+    "type": "script:python",
+    "entry": "weather.py"
+  },
+  "dictionary": {
+    "config": [
+      {
+        "name": "api_key",
+        "type": "secret",
+        "required": true,
+        "label": "OpenWeather API Key",
+        "hint": "abc123def456...",
+        "description": "API key from https://openweathermap.org/api",
+        "inject_as": "X-API-Key"
+      }
+    ],
+    "input": [
+      {
+        "name": "city",
+        "type": "string",
+        "required": true,
+        "label": "City Name",
+        "hint": "San Francisco",
+        "description": "City name to look up weather for"
+      },
+      {
+        "name": "units",
+        "type": "enum",
+        "required": false,
+        "label": "Temperature Units",
+        "default": "metric",
+        "enum_values": ["metric", "imperial", "kelvin"],
+        "description": "Unit system for temperature values"
+      }
+    ],
+    "output": [
+      {
+        "name": "temperature",
+        "type": "integer",
+        "label": "Temperature",
+        "description": "Current temperature in the requested units"
+      },
+      {
+        "name": "condition",
+        "type": "string",
+        "label": "Condition",
+        "description": "Weather condition (e.g., Sunny, Rain, Clouds)"
+      },
+      {
+        "name": "humidity",
+        "type": "integer",
+        "label": "Humidity %",
+        "description": "Relative humidity percentage"
+      }
+    ]
+  },
+  "test": {
+    "input": { "city": "London", "units": "metric" },
+    "expect": { "ok": true }
+  },
+  "setup_guide": "1. Sign up at https://openweathermap.org/api\n2. Generate a free API key\n3. Enter the key above and click Save\n4. Click Test to verify"
+}

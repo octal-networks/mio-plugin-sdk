@@ -1,0 +1,19 @@
+{
+  "id": "web-research",
+  "name": "Web Research",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "description": "Search the web and synthesize findings into structured reports with citations",
+  "category": "research",
+  "tags": ["search", "web", "research", "synthesis", "citations"],
+  "plugins": {
+    "required": ["brave-search", "web-fetch"],
+    "suggested": ["readability"]
+  },
+  "compatibility": {
+    "mio": ">=2.0.0"
+  },
+  "icon": "search.svg",
+  "homepage": "https://github.com/octal-networks/mio-skills",
+  "license": "MIT"
+}

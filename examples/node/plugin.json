@@ -1,0 +1,71 @@
+{
+  "id": "example-url-shortener",
+  "name": "URL Shortener",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "kind": "tool",
+  "description": "Shorten URLs using the TinyURL API",
+  "runtime": {
+    "type": "script:node",
+    "entry": "index.js"
+  },
+  "dictionary": {
+    "config": [
+      {
+        "name": "api_token",
+        "type": "secret",
+        "required": true,
+        "label": "TinyURL API Token",
+        "hint": "your-api-token",
+        "description": "API token from https://tinyurl.com/app/settings/api",
+        "inject_as": "Authorization"
+      },
+      {
+        "name": "default_domain",
+        "type": "enum",
+        "required": false,
+        "label": "Default Domain",
+        "default": "tinyurl.com",
+        "enum_values": ["tinyurl.com", "tiny.one", "roturl.com"],
+        "description": "Domain to use for shortened URLs"
+      }
+    ],
+    "input": [
+      {
+        "name": "url",
+        "type": "url",
+        "required": true,
+        "label": "URL to Shorten",
+        "hint": "https://example.com/very/long/path",
+        "description": "The full URL to create a short link for"
+      },
+      {
+        "name": "alias",
+        "type": "string",
+        "required": false,
+        "label": "Custom Alias",
+        "hint": "my-link",
+        "description": "Optional custom alias for the short URL"
+      }
+    ],
+    "output": [
+      {
+        "name": "short_url",
+        "type": "url",
+        "label": "Short URL",
+        "description": "The shortened URL"
+      },
+      {
+        "name": "original_url",
+        "type": "url",
+        "label": "Original URL",
+        "description": "The original long URL"
+      }
+    ]
+  },
+  "test": {
+    "input": { "url": "https://example.com" },
+    "expect": { "ok": true }
+  },
+  "setup_guide": "1. Sign up at https://tinyurl.com\n2. Go to Settings > API\n3. Generate an API token\n4. Enter it above"
+}

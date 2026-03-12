@@ -1,0 +1,27 @@
+{
+  "id": "research-assistant",
+  "name": "Research Assistant",
+  "version": "1.0.0",
+  "vendor": "Octal Networks",
+  "description": "A thorough researcher that finds, synthesizes, and cites web sources",
+  "category": "research",
+  "tags": ["research", "web", "analysis", "citations", "reports"],
+  "skills": {
+    "required": ["web-research"],
+    "suggested": ["email-management"]
+  },
+  "personality": {
+    "soul_md": "SOUL.md",
+    "boot_md": "BOOT.md",
+    "style": "professional",
+    "tone": "helpful"
+  },
+  "defaults": {
+    "model": "auto",
+    "temperature": 0.3,
+    "max_tokens": 4096
+  },
+  "icon": "research.svg",
+  "homepage": "https://github.com/octal-networks/agent-templates",
+  "license": "MIT"
+}
