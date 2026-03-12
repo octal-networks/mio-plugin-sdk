@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze:
+    name: Dart Analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.10.8'
+      - run: dart pub get
+      - run: dart analyze --fatal-infos
+
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.10.8'
+      - run: dart pub get
+      - run: dart test
+
+  validate-examples:
+    name: Validate Example Manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.10.8'
+      - run: dart pub get
+      - name: Validate plugin manifests
+        run: |
+          for f in examples/dart/plugin.json examples/node/plugin.json examples/python/plugin.json; do
+            if [ -f "$f" ]; then
+              echo "Validating $f..."
+              dart run bin/mio_test.dart --validate "$f"
+            fi
+          done
+      - name: Validate skill manifests
+        run: |
+          for f in examples/skills/*/skill.json; do
+            if [ -f "$f" ]; then
+              echo "Validating $f..."
+              dart run bin/mio_test.dart --validate-skill "$f"
+            fi
+          done
+      - name: Validate agent manifests
+        run: |
+          for f in examples/agents/*/agent.json; do
+            if [ -f "$f" ]; then
+              echo "Validating $f..."
+              dart run bin/mio_test.dart --validate-agent "$f"
+            fi
+          done
